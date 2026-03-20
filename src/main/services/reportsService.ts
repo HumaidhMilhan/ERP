@@ -1,0 +1,120 @@
+import type {
+  TodaySummaryResponse,
+  SalesByDayResponse,
+  SalesByPaymentMethodResponse,
+  SalesByDiningOptionResponse,
+  DateRangeRequest
+} from '../../shared/ipc';
+import { getDatabase } from '../db/database';
+
+export function getTodaySummary(): TodaySummaryResponse {
+  try {
+    const db = getDatabase();
+    const row: any = db
+      .prepare(
+        `SELECT
+           COALESCE(SUM(total_amount), 0) as total_sales,
+           COUNT(*) as orders_count
+         FROM orders
+         WHERE date(created_at) = date('now')`
+      )
+      .get();
+    return { ok: true, total_sales: Number(row.total_sales), orders_count: Number(row.orders_count) };
+  } catch (e: any) {
+    return { ok: false, error: e?.message ?? 'Failed to compute today summary' };
+  }
+}
+
+export function salesByDay(req: DateRangeRequest): SalesByDayResponse {
+  try {
+    const db = getDatabase();
+    let query = `
+         SELECT
+           date(created_at) as day,
+           COALESCE(SUM(total_amount), 0) as total_sales,
+           COUNT(*) as orders_count
+         FROM orders
+         WHERE 1=1 `;
+    const params: any[] = [];
+    if (req.start_date) { query += ` AND date(created_at) >= ? `; params.push(req.start_date); }
+    if (req.end_date) { query += ` AND date(created_at) <= ? `; params.push(req.end_date); }
+    query += ` GROUP BY date(created_at) ORDER BY day DESC `;
+
+    const rows: any[] = db.prepare(query).all(...params);
+
+    return {
+      ok: true,
+      rows: rows.map((r: any) => ({
+        day: String(r.day),
+        total_sales: Number(r.total_sales),
+        orders_count: Number(r.orders_count)
+      }))
+    };
+  } catch (e: any) {
+    return { ok: false, error: e?.message ?? 'Failed to compute sales by day' };
+  }
+}
+
+export function salesByPaymentMethod(req: DateRangeRequest): SalesByPaymentMethodResponse {
+  try {
+    const db = getDatabase();
+    let query = `
+         SELECT
+           payment_method,
+           COALESCE(SUM(total_amount), 0) as total_sales,
+           COUNT(*) as orders_count
+         FROM orders
+         WHERE 1=1 `;
+    const params: any[] = [];
+    if (req.start_date) { query += ` AND date(created_at) >= ? `; params.push(req.start_date); }
+    if (req.end_date) { query += ` AND date(created_at) <= ? `; params.push(req.end_date); }
+    query += ` GROUP BY payment_method ORDER BY total_sales DESC `;
+
+    const rows: any[] = db.prepare(query).all(...params);
+
+    return {
+      ok: true,
+      rows: rows.map((r: any) => ({
+        payment_method: r.payment_method,
+        total_sales: Number(r.total_sales),
+        orders_count: Number(r.orders_count)
+      }))
+    };
+  } catch (e: any) {
+    return {
+      ok: false,
+      error: e?.message ?? 'Failed to compute sales by payment method'
+    };
+  }
+}
+
+export function salesByDiningOption(req: DateRangeRequest): SalesByDiningOptionResponse {
+  try {
+    const db = getDatabase();
+    let query = `
+         SELECT
+           dining_option,
+           COALESCE(SUM(total_amount), 0) as total_sales,
+           COUNT(*) as orders_count
+         FROM orders
+         WHERE 1=1 `;
+    const params: any[] = [];
+    if (req.start_date) { query += ` AND date(created_at) >= ? `; params.push(req.start_date); }
+    if (req.end_date) { query += ` AND date(created_at) <= ? `; params.push(req.end_date); }
+    query += ` GROUP BY dining_option ORDER BY total_sales DESC `;
+
+    const rows: any[] = db.prepare(query).all(...params);
+
+    return {
+      ok: true,
+      rows: rows.map((r: any) => ({
+        dining_option: r.dining_option,
+        total_sales: Number(r.total_sales),
+        orders_count: Number(r.orders_count)
+      }))
+    };
+  } catch (e: any) {
+    return { ok: false, error: e?.message ?? 'Failed to compute sales by dining option' };
+  }
+}
+

@@ -1,0 +1,1 @@
+﻿renderer/src/App.tsx(82,36): error TS18047: 'session' is possibly 'null'.

@@ -1,0 +1,21 @@
+src/admin/pages/Finances.tsx(39,7): error TS2322: Type 'string' is not assignable to type 'ExpenseCategory'.
+src/admin/pages/Finances.tsx(42,7): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+src/admin/pages/Finances.tsx(71,51): error TS2339: Property 'total_income' does not exist on type 'FinanceSummaryResponse'.
+  Property 'total_income' does not exist on type '{ ok: false; error: string; }'.
+src/admin/pages/Finances.tsx(78,48): error TS2339: Property 'total_cogs' does not exist on type 'FinanceSummaryResponse'.
+  Property 'total_cogs' does not exist on type '{ ok: false; error: string; }'.
+src/admin/pages/Finances.tsx(85,53): error TS2339: Property 'total_expenses' does not exist on type 'FinanceSummaryResponse'.
+  Property 'total_expenses' does not exist on type '{ ok: false; error: string; }'.
+src/admin/pages/Finances.tsx(89,143): error TS2339: Property 'net_profit' does not exist on type 'FinanceSummaryResponse'.
+  Property 'net_profit' does not exist on type '{ ok: false; error: string; }'.
+src/admin/pages/Finances.tsx(89,283): error TS2339: Property 'net_profit' does not exist on type 'FinanceSummaryResponse'.
+  Property 'net_profit' does not exist on type '{ ok: false; error: string; }'.
+src/admin/pages/Finances.tsx(91,78): error TS2339: Property 'net_profit' does not exist on type 'FinanceSummaryResponse'.
+  Property 'net_profit' does not exist on type '{ ok: false; error: string; }'.
+src/admin/pages/Finances.tsx(92,26): error TS2339: Property 'net_profit' does not exist on type 'FinanceSummaryResponse'.
+  Property 'net_profit' does not exist on type '{ ok: false; error: string; }'.
+src/admin/pages/Purchases.tsx(44,7): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+src/admin/pages/Purchases.tsx(47,7): error TS2322: Type 'string | undefined' is not assignable to type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
